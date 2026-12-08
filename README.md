@@ -1,133 +1,147 @@
 # HR Analytics Project
 
-This project demonstrates the application of **Python**, **SQL**, and **Power BI** to perform comprehensive HR Analytics. The project involves data cleaning, analysis, visualization, and dashboard creation to gain insights into employee data.
+An end-to-end HR analytics project: a raw employee dataset is cleaned with **Python (pandas)**, loaded into a **MySQL** database, and analyzed with **SQL** to answer questions about salary, diversity, performance, absences and employee turnover.
 
-## Project Overview
-The objective of this project is to explore and analyze HR data to uncover valuable insights and present them through interactive visualizations. Key activities include:
+> Full write-up with charts: [`HR_Analytics_Project_Report.pdf`](HR_Analytics_Project_Report.pdf)
 
-1. **Data Cleaning**: Cleaning raw HR data using Python.
-2. **Database Integration**: Storing the cleaned dataset in MySQL.
-3. **Exploratory Data Analysis (EDA)**: Gaining insights using Python and visualizations.
-4. **Interactive Dashboard**: Building a Power BI dashboard connected to MySQL for detailed insights.
+## Repository Contents
 
-###
+| File | Type | Description |
+|------|------|-------------|
+| `HRDataset_v14.csv` | Raw data | Original dataset: 311 employees, 36 columns |
+| `HR_Data_Cleaning.ipynb` | Notebook | Python steps that turn the raw file into the clean file |
+| `HR_Employee_Cleaned_Data.csv` | Clean data | Cleaned dataset: 311 employees, 29 columns |
+| `HR_Analytics.sql` | SQL script | Creates the database and table, imports the clean CSV, runs the analysis queries |
+| `HR_Analytics_Project_Report.pdf` | Report | Findings, charts and recommendations |
+| `README.md` | Documentation | This file |
 
-<div align="center">
-  <img src="https://github.com/RafiQamar/HR-Analytics-Project/blob/main/HR%20Analytics%20Dashboard.gif?raw=true" height="300" alt="IMDB Dashboard gif" />
-</div>
+Suggested folder layout when uploading to GitHub:
 
-###
+```
+hr-analytics-project/
+├── data/
+│   ├── raw/HRDataset_v14.csv
+│   └── clean/HR_Employee_Cleaned_Data.csv
+├── notebooks/HR_Data_Cleaning.ipynb
+├── sql/HR_Analytics.sql
+├── report/HR_Analytics_Project_Report.pdf
+└── README.md
+```
 
----
+If you move the files, update the file paths inside the notebook and the SQL script.
 
-## Problem Statements
+## Dataset
 
-### Individual Problem Statements
-#### 1. Data Cleaning (HR_Data_Cleaning.ipynb)
-- **Problem**: The raw HR dataset contains inconsistencies, missing values, and redundant columns, making it unsuitable for analysis.
-- **Solution**:
-  - Handled missing values (e.g., filling missing Manager IDs based on logical assumptions).
-  - Standardized column formats (e.g., changing dates to datetime and reformatting names).
-  - Removed unnecessary columns and reordered data for better usability.
-  - Exported the cleaned dataset for further use.
+The raw data is a public HR dataset from Kaggle (*Human Resources Data Set*, file `HRDataset_v14.csv`). Each row is one employee. It covers:
 
-#### 2. Exploratory Data Analysis (HR_Analytics_EDA.ipynb)
-- **Problem**: Understanding trends, patterns, and relationships within the HR dataset to inform decision-making.
-- **Solution**:
-  - Performed descriptive statistics and visualized key metrics (e.g., salary distributions, employment trends, turnover reasons).
-  - Created visualizations using Seaborn and Matplotlib to explore data on employee performance, satisfaction, and demographics.
-  - Identified significant correlations and trends for strategic insights.
+- **Demographics:** sex, marital status, date of birth, citizenship, race, state and zip
+- **Job details:** department, position, manager, salary, recruitment source
+- **Employment history:** hire date, termination date and reason, employment status
+- **Performance:** performance score, engagement survey, satisfaction, special projects, absences, days late
 
-#### 3. SQL Database Integration (HR_Analytics.sql)
-- **Problem**: Storing and querying the cleaned HR data efficiently for scalable analysis and dashboarding.
-- **Solution**:
-  - Created a MySQL database and defined a table structure to store the HR data.
-  - Wrote SQL queries to extract insights, such as employee count by department, average salary, and turnover trends.
+### Data dictionary (cleaned file)
 
-#### 4. Dashboard Creation (Power BI)
-- **Problem**: Presenting insights in an accessible and interactive manner for stakeholders.
-- **Solution**:
-  - Connected MySQL database to Power BI.
-  - Designed an interactive dashboard with custom columns for deeper insights.
-  - Created visuals such as bar charts, pie charts, and line graphs for comprehensive reporting.
+| Column | Description |
+|--------|-------------|
+| `EmpID` | Unique employee ID (primary key) |
+| `Employee_Name` | Employee name (First Last) |
+| `Sex` | M / F |
+| `MaritalDesc` | Marital status |
+| `DeptID` | Department ID |
+| `FromDiversityJobFairID` | 1 if hired through a diversity job fair, otherwise 0 |
+| `Salary` | Annual salary (USD) |
+| `Position` | Job title |
+| `State`, `Zip` | Employee location |
+| `DOB` | Date of birth |
+| `CitizenDesc` | Citizenship status |
+| `HispanicLatino` | Yes / No |
+| `RaceDesc` | Race / ethnicity |
+| `DateofHire` | Hire date |
+| `DateofTermination` | Termination date (blank if still employed) |
+| `TermReason` | Reason for leaving (`N/A-StillEmployed` for active staff) |
+| `EmploymentStatus` | Active, Voluntarily Terminated or Terminated for Cause |
+| `Department` | Department name |
+| `ManagerName`, `ManagerID` | Employee's manager |
+| `RecruitmentSource` | How the employee was hired |
+| `PerformanceScore` | Exceeds, Fully Meets, Needs Improvement or PIP |
+| `EngagementSurvey` | Engagement score |
+| `EmpSatisfaction` | Satisfaction rating (1 to 5) |
+| `SpecialProjectsCount` | Number of special projects |
+| `LastPerformanceReview_Date` | Date of last review |
+| `DaysLateLast30` | Days late in the last 30 days |
+| `Absences` | Number of absences |
 
-### Collective Problem Statement
-The project addresses the challenge of transforming raw HR data into actionable insights by leveraging Python for cleaning and EDA, SQL for efficient data storage and querying, and Power BI for interactive reporting. This enables data-driven decision-making in HR management.
+## Data Cleaning Summary
 
----
+Done in `HR_Data_Cleaning.ipynb`:
 
-## Workflow
+1. **Missing values:** 207 blank `DateofTermination` values kept (active employees). 8 missing `ManagerID` values filled with `39`, the ID used for the same manager (Webster Butler) elsewhere in the data.
+2. **Data types:** `ManagerID` converted to integer; the four date columns converted to datetime.
+3. **Names:** reformatted from "Last, First" to "First Last".
+4. **Redundant columns dropped:** `MarriedID`, `MaritalStatusID`, `GenderID`, `Termd`, `PerfScoreID`, `EmpStatusID`, `PositionID`.
+5. **Columns reordered** and saved as `HR_Employee_Cleaned_Data.csv`.
 
-### 1. Data Cleaning
-- Handled missing values and inconsistencies.
-- Reformatted data for clarity and usability.
-- Saved the cleaned data as `HR_Employee_Cleaned_Data.csv`.
+No rows were removed (311 before and after).
 
-### 2. MySQL Integration
-- Created a MySQL database (`HR_Employee_DB`).
-- Defined a table schema for storing HR data.
-- Imported cleaned data into the database.
+## How to Run
 
-### 3. Exploratory Data Analysis (EDA)
-- Explored key metrics such as:
-  - Salary distributions.
-  - Employee turnover reasons.
-  - Correlations between performance, satisfaction, and other metrics.
-- Used Python libraries like Pandas, Seaborn, and Matplotlib for analysis and visualization.
+### 1. Cleaning notebook
 
-### 4. Power BI Dashboard
-- Connected Power BI to the MySQL database.
-- Designed an interactive dashboard with:
-  - Employee demographics.
-  - Department-wise performance.
-  - Turnover trends and salary analysis.
-  - Custom columns for derived insights.
+```bash
+pip install pandas jupyter
+jupyter notebook HR_Data_Cleaning.ipynb
+```
 
----
+Run all cells with `HRDataset_v14.csv` in the same folder. The last cell writes `HR_Employee_Cleaned_Data.csv`.
 
-## Key Files
+### 2. SQL analysis (MySQL 8.0+)
 
-| File Name               | Description                                                                 |
-|-------------------------|-----------------------------------------------------------------------------|
-| `HR_Data_Cleaning.ipynb` | Jupyter Notebook for data cleaning and preprocessing of the HR dataset.     |
-| `HR_Analytics_EDA.ipynb` | Jupyter Notebook for exploratory data analysis and visualizations.          |
-| `HR_Analytics.sql`       | SQL script for creating the database, table, and extracting key insights.   |
-| `HR Dashboard.pbix`      | Interactive dashboard built by connecting Power BI to the MySQL database.   |
+1. Copy `HR_Employee_Cleaned_Data.csv` to a folder MySQL is allowed to read from (see `SHOW VARIABLES LIKE 'secure_file_priv';`).
+2. In `HR_Analytics.sql`, change the path in the `LOAD DATA INFILE` statement to match that location.
+3. Run the script in MySQL Workbench or the command line.
 
----
+The script creates the database `HR_Employee_DB` and the table `HR_Employee`, imports the data, and runs the queries below.
 
-## Insights Gained
-- Departments with the highest employee turnover.
-- Correlation between employee satisfaction and performance.
-- Salary trends by gender and department.
-- Recruitment source effectiveness.
-- Tenure distribution and its impact on performance.
+## SQL Queries Included
 
----
+| # | Question |
+|---|----------|
+| 1 | Average salary by department |
+| 2 | Number of employees hired through a diversity job fair |
+| 3 | Employees hired in 2012 |
+| 4 | Employees per race / ethnicity |
+| 5 | Male and female headcount |
+| 6 | Employees per performance score |
+| 7 | Employees rated Needs Improvement or PIP |
+| 8 | Top 5 active low performers by absences |
+| 9 | Top 3 highest-paid employees in each department (CTE + `DENSE_RANK`) |
+| 10 | Termination reasons by employment status |
 
-## Technologies Used
+## Key Findings
 
-- **Python**: Pandas, Matplotlib, Seaborn, PyMySQL.
-- **SQL**: MySQL for database management and queries.
-- **Power BI**: Interactive dashboard creation.
+- **33.4%** of employees (104 of 311) have left; 88 voluntarily and 16 for cause.
+- Average salary ranges from about **USD 59,954 (Production)** to **USD 97,065 (IT/IS)**.
+- **Production** holds 67% of employees and has the highest turnover (40%).
+- Engagement falls with performance: **4.48** for Exceeds vs **2.22** for PIP.
+- Employee Referral and Website hires are the most likely to stay; Google Search hires are the least.
+- Top reasons for leaving: another position, unhappiness, more money.
 
----
+See the report for charts, methodology notes and recommendations.
 
-## How to Run the Project
+## Known Limitations
 
-1. Clone the repository and set up the environment.
-2. Install required Python libraries:
-   ```bash
-   pip install pandas matplotlib seaborn pymysql
-   ```
-3. Execute the data cleaning script (`HR_Data_Cleaning.ipynb`).
-4. Import the cleaned data into MySQL using the SQL script (`HR_Analytics.sql`).
-5. Run the EDA script (`HR_Analytics_EDA.ipynb`) for analysis.
-6. Connect Power BI to the MySQL database and interact with the dashboard(`HR Dashboard.pbix`) or interact with dashboard with published linked(`https://app.powerbi.com/view?r=eyJrIjoiNzZlNDRiY2UtNmVlOC00MzhjLTgzNzMtOGU0NTE1YmYxMjAzIiwidCI6IjZjZTcwOTA0LTUwOWMtNGI0Zi1iNjc2LTJiMGRlZjA3M2U2YyJ9`).
+- Some text columns still contain extra spaces (`Department`, `Sex`, `Employee_Name`); add `.str.strip()` in the notebook to fix.
+- `Zip` was read as a number, so leading zeros are lost (01960 appears as 1960).
+- Gender pay and recruitment-source comparisons are simple averages and do not control for role, seniority or hire date.
 
----
+## Tools Used
 
-## Conclusion
-This project showcases how to integrate Python, SQL, and Power BI to derive actionable insights from HR data, enabling effective decision-making in HR management. The workflow and tools used ensure data accuracy, scalability, and accessibility for stakeholders.
+Python (pandas), Jupyter Notebook, MySQL, SQL (CTEs and window functions)
 
----
+## Author
+
+**[Your Name]** | [LinkedIn / GitHub link]
+
+## Data Source & Credits
+
+Raw dataset: *Human Resources Data Set* on Kaggle. Please credit the original dataset authors and add a link to the Kaggle page when you publish.
