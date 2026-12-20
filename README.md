@@ -1,6 +1,6 @@
 # HR Analytics Project
 
-An end-to-end HR analytics project: a raw employee dataset is cleaned with **Python (pandas)**, loaded into a **MySQL** database, and analyzed with **SQL** to answer questions about salary, diversity, performance, absences and employee turnover.
+An end-to-end HR analytics project: a raw employee dataset is cleaned with **Python (pandas)**, loaded into a **MySQL** database and analyzed with **SQL** to answer questions about salary, diversity, performance, absences and employee turnover.
 
 > Full write-up with charts: [`HR_Analytics_Project_Report.pdf`](HR_Analytics_Project_Report.pdf)
 
@@ -37,7 +37,7 @@ The raw data is a public HR dataset from Kaggle (*Human Resources Data Set*, fil
 - **Demographics:** sex, marital status, date of birth, citizenship, race, state and zip
 - **Job details:** department, position, manager, salary, recruitment source
 - **Employment history:** hire date, termination date and reason, employment status
-- **Performance:** performance score, engagement survey, satisfaction, special projects, absences, days late
+- **Performance:** performance score, engagement survey, satisfaction, special projects, absences
 
 ### Data dictionary (cleaned file)
 
